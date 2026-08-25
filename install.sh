@@ -24,6 +24,14 @@ EXT_DEST="$OMARCHY_CONFIG_DIR/extensions/omarchy-menu.jsonc"
 mkdir -p "$OMARCHY_CONFIG_DIR/plugins"
 mkdir -p "$OMARCHY_CONFIG_DIR/extensions"
 
+# Limpieza de enlaces heredados (versiones anteriores)
+for legacy in "$OMARCHY_CONFIG_DIR/plugins/elias.clock" "$OMARCHY_CONFIG_DIR/plugins/elias.menu"; do
+    if [ -L "$legacy" ]; then
+        echo -e "🧹 Limpiando enlace simbólico anterior: ${YELLOW}$(basename "$legacy")${NC}"
+        rm "$legacy"
+    fi
+done
+
 # Función para enlazar/copiar de forma segura con respaldo
 instalar_componente() {
     local src="$1"

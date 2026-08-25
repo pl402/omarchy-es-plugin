@@ -52,26 +52,9 @@ BarWidget {
       root.bar.shell.updateEntryInline(root.moduleName, entry)
   }
 
-  function translateToSpanish(str) {
-    var translations = {
-      "Sunday": "Domingo", "Monday": "Lunes", "Tuesday": "Martes", "Wednesday": "Miércoles",
-      "Thursday": "Jueves", "Friday": "Viernes", "Saturday": "Sábado",
-      "Sun": "Dom", "Mon": "Lun", "Tue": "Mar", "Wed": "Mié", "Thu": "Jue", "Fri": "Vie", "Sat": "Sáb",
-      "January": "Enero", "February": "Febrero", "March": "Marzo", "April": "Abril",
-      "May": "Mayo", "June": "Junio", "July": "Julio", "August": "Agosto",
-      "September": "Septiembre", "October": "Octubre", "November": "Noviembre", "December": "Diciembre",
-      "Jan": "Ene", "Feb": "Feb", "Mar": "Mar", "Apr": "Abr", "Jun": "Jun",
-      "Jul": "Jul", "Aug": "Ago", "Sep": "Sep", "Oct": "Oct", "Nov": "Nov", "Dec": "Dic"
-    };
-    for (var key in translations) {
-      str = str.replace(new RegExp("\\b" + key + "\\b", "g"), translations[key]);
-    }
-    return str;
-  }
-
   function formatted(date) {
     var raw = Qt.formatDateTime(date, activeFormat.replace(/ww/g, Model.isoWeekLiteral(date.getFullYear(), date.getMonth(), date.getDate())))
-    return translateToSpanish(raw)
+    return Model.translateToSpanish(raw)
   }
 
   // ---- Calendar popup. Shape contract for shell.summon/hide/toggle

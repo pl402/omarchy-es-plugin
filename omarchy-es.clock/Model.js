@@ -267,6 +267,68 @@ function stepMonth(year, month, delta) {
   return { year: target.getFullYear(), month: target.getMonth() }
 }
 
+var SPANISH_MONTHS = [
+  "Enero", "Febrero", "Marzo", "Abril", "Mayo", "Junio",
+  "Julio", "Agosto", "Septiembre", "Octubre", "Noviembre", "Diciembre"
+]
+
+var SPANISH_MONTHS_SHORT = [
+  "Ene", "Feb", "Mar", "Abr", "May", "Jun",
+  "Jul", "Ago", "Sep", "Oct", "Nov", "Dic"
+]
+
+var SPANISH_WEEKDAYS = [
+  "Domingo", "Lunes", "Martes", "Miércoles", "Jueves", "Viernes", "Sábado"
+]
+
+var SPANISH_WEEKDAYS_SHORT = [
+  "Dom", "Lun", "Mar", "Mié", "Jue", "Vie", "Sáb"
+]
+
+function translateToSpanish(str) {
+  var translations = {
+    "Sunday": "Domingo", "Monday": "Lunes", "Tuesday": "Martes", "Wednesday": "Miércoles",
+    "Thursday": "Jueves", "Friday": "Viernes", "Saturday": "Sábado",
+    "Sun": "Dom", "Mon": "Lun", "Tue": "Mar", "Wed": "Mié", "Thu": "Jue", "Fri": "Vie", "Sat": "Sáb",
+    "January": "Enero", "February": "Febrero", "March": "Marzo", "April": "Abril",
+    "May": "Mayo", "June": "Junio", "July": "Julio", "August": "Agosto",
+    "September": "Septiembre", "October": "Octubre", "November": "Noviembre", "December": "Diciembre",
+    "Jan": "Ene", "Feb": "Feb", "Mar": "Mar", "Apr": "Abr",
+    "Jul": "Jul", "Aug": "Ago", "Sep": "Sep", "Oct": "Oct", "Nov": "Nov", "Dec": "Dic"
+  }
+  for (var key in translations) {
+    str = str.replace(new RegExp("\\b" + key + "\\b", "g"), translations[key])
+  }
+  return str
+}
+
+function spanishMonthName(monthIndex) {
+  var m = ((Number(monthIndex) % 12) + 12) % 12
+  return SPANISH_MONTHS[m]
+}
+
+function spanishWeekdayName(weekdayIndex) {
+  var w = ((Number(weekdayIndex) % 7) + 7) % 7
+  return SPANISH_WEEKDAYS[w]
+}
+
+function spanishWeekdayShort(weekdayIndex) {
+  var w = ((Number(weekdayIndex) % 7) + 7) % 7
+  return SPANISH_WEEKDAYS_SHORT[w]
+}
+
+function formatHeroDate(date) {
+  if (!date) return ""
+  var day = date.getDate()
+  var month = SPANISH_MONTHS[date.getMonth()]
+  return day + " de " + month
+}
+
+function formatMonthYear(year, month) {
+  var m = ((Number(month) % 12) + 12) % 12
+  return (SPANISH_MONTHS[m] + " " + year).toUpperCase()
+}
+
 if (typeof module !== "undefined") {
   module.exports = {
     dateKey: dateKey,
@@ -291,6 +353,12 @@ if (typeof module !== "undefined") {
     clockFormats: clockFormats,
     clockFormatRing: clockFormatRing,
     nextClockFormat: nextClockFormat,
-    isoWeekLiteral: isoWeekLiteral
+    isoWeekLiteral: isoWeekLiteral,
+    translateToSpanish: translateToSpanish,
+    spanishMonthName: spanishMonthName,
+    spanishWeekdayName: spanishWeekdayName,
+    spanishWeekdayShort: spanishWeekdayShort,
+    formatHeroDate: formatHeroDate,
+    formatMonthYear: formatMonthYear
   }
 }
