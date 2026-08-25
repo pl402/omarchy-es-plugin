@@ -6,18 +6,18 @@ YELLOW='\033[1;33m'
 RED='\033[0;31m'
 NC='\033[0m' # No Color
 
-echo -e "${YELLOW}🚀 Iniciando instalación de Omarchy Spanish Plugin (elias.clock y elias.menu)...${NC}"
+echo -e "${YELLOW}🚀 Iniciando instalación de Omarchy Spanish Plugin (omarchy-es.clock y omarchy-es.menu)...${NC}"
 
 # Directorios origen (dentro del repositorio)
 REPO_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-CLOCK_SRC="$REPO_DIR/elias.clock"
-MENU_SRC="$REPO_DIR/elias.menu"
+CLOCK_SRC="$REPO_DIR/omarchy-es.clock"
+MENU_SRC="$REPO_DIR/omarchy-es.menu"
 EXT_SRC="$REPO_DIR/extensions/omarchy-menu.jsonc"
 
 # Directorios destino en la configuración del usuario
 OMARCHY_CONFIG_DIR="$HOME/.config/omarchy"
-CLOCK_DEST="$OMARCHY_CONFIG_DIR/plugins/elias.clock"
-MENU_DEST="$OMARCHY_CONFIG_DIR/plugins/elias.menu"
+CLOCK_DEST="$OMARCHY_CONFIG_DIR/plugins/omarchy-es.clock"
+MENU_DEST="$OMARCHY_CONFIG_DIR/plugins/omarchy-es.menu"
 EXT_DEST="$OMARCHY_CONFIG_DIR/extensions/omarchy-menu.jsonc"
 
 # Asegurar que existan las carpetas destino en .config
@@ -50,8 +50,8 @@ instalar_componente() {
 }
 
 # Ejecutar instalaciones
-instalar_componente "$CLOCK_SRC" "$CLOCK_DEST" "Plugin de Reloj (elias.clock)"
-instalar_componente "$MENU_SRC" "$MENU_DEST" "Plugin de Menú de Aplicaciones (elias.menu)"
+instalar_componente "$CLOCK_SRC" "$CLOCK_DEST" "Plugin de Reloj (omarchy-es.clock)"
+instalar_componente "$MENU_SRC" "$MENU_DEST" "Plugin de Menú de Aplicaciones (omarchy-es.menu)"
 instalar_componente "$EXT_SRC" "$EXT_DEST" "Traducción de Menú (omarchy-menu.jsonc)"
 
 # Reiniciar omarchy-shell para aplicar cambios si el comando existe

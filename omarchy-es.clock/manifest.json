@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "id": "elias.clock",
-  "name": "My Clock",
+  "id": "omarchy-es.clock",
+  "name": "Omarchy Spanish Clock",
   "version": "1.0.0",
   "author": "Omarchy",
   "description": "Date/time label with a calendar popup",

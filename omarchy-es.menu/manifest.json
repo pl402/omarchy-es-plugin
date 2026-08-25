@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "id": "elias.menu",
-  "name": "My Omarchy menu",
+  "id": "omarchy-es.menu",
+  "name": "Omarchy Spanish Menu",
   "version": "1.0.0",
   "author": "Omarchy",
   "description": "Quickshell-powered Omarchy command menu",

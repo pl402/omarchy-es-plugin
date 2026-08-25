@@ -1,6 +1,6 @@
 {
   // Traducción completa al Español Mexicano del Menú de Omarchy Quattro
-  // Creado para Elías - Preservando iconos y comportamientos originales.
+  // Preservando iconos y comportamientos originales.
 
   // Root Menu (Menú Principal)
   "apps": {"icon":"󰀻","label":"Aplicaciones","aliases":["app","applications"],"provider":"apps"},

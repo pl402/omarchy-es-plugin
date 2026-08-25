@@ -1,11 +1,11 @@
 # Omarchy Spanish Plugin 🇲🇽 ✨
 
-Este repositorio contiene los plugins personalizados de **Omarchy** (`elias.clock` y `elias.menu`) y la traducción completa al Español Mexicano del menú que se despliega con `Super + Space` (ubicado en `omarchy-menu.jsonc`).
+Este repositorio contiene los plugins personalizados de **Omarchy** (`omarchy-es.clock` y `omarchy-es.menu`) y la traducción completa al Español Mexicano del menú que se despliega con `Super + Space` (ubicado en `omarchy-menu.jsonc`).
 
 ## ¿Qué incluye? 📦
 
-1. **`elias.clock`**: Plugin de reloj modificado para traducir automáticamente los nombres de los días de la semana y los meses al español en la barra superior.
-2. **`elias.menu`**: Lanzador de aplicaciones y menú del sistema de Omarchy que carga las traducciones del usuario.
+1. **`omarchy-es.clock`**: Plugin de reloj modificado para traducir automáticamente los nombres de los días de la semana y los meses al español en la barra superior.
+2. **`omarchy-es.menu`**: Lanzador de aplicaciones y menú del sistema de Omarchy que carga las traducciones del usuario.
 3. **`extensions/omarchy-menu.jsonc`**: Archivo de traducción de los menús del sistema de Omarchy, traduciendo opciones como Sistema, Atajos, Configuración, Emojis, Capturas, etc., al español, conservando todos los iconos y acciones nativas.
 
 ---
@@ -33,8 +33,8 @@ Para instalar estos plugins en tu sistema Omarchy, sigue estos sencillos pasos:
 El script de instalación se encargará de:
 * Respaldar de manera segura cualquier versión anterior que no sea un enlace simbólico.
 * Crear los enlaces simbólicos (`symlinks`) adecuados apuntando a tu repositorio local en:
-  * `~/.config/omarchy/plugins/elias.clock`
-  * `~/.config/omarchy/plugins/elias.menu`
+  * `~/.config/omarchy/plugins/omarchy-es.clock`
+  * `~/.config/omarchy/plugins/omarchy-es.menu`
   * `~/.config/omarchy/extensions/omarchy-menu.jsonc`
 * Reiniciar automáticamente el shell de Omarchy (`omarchy restart shell`) para aplicar las traducciones de inmediato.
 
@@ -42,7 +42,7 @@ El script de instalación se encargará de:
 
 ## Activar en la barra de Omarchy 🛠️
 
-Si es la primera vez que los usas, asegúrate de que tu archivo `~/.config/omarchy/shell.json` tenga habilitados los plugins `elias.clock` y `elias.menu`. Debería verse similar a esto:
+Si es la primera vez que los usas, asegúrate de que tu archivo `~/.config/omarchy/shell.json` tenga habilitados los plugins `omarchy-es.clock` y `omarchy-es.menu`. Debería verse similar a esto:
 
 ```json
 {
@@ -50,14 +50,14 @@ Si es la primera vez que los usas, asegúrate de que tu archivo `~/.config/omarc
     "layout": {
       "center": [
         {
-          "id": "elias.clock",
+          "id": "omarchy-es.clock",
           "format": "ddd d MMM HH:mm",
           "formatAlt": "d MMMM 'W'ww yyyy"
         }
       ],
       "left": [
         {
-          "id": "elias.menu"
+          "id": "omarchy-es.menu"
         }
       ]
     }
