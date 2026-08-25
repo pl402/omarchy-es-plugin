@@ -1,0 +1,68 @@
+#!/bin/bash
+
+# --- CONFIGURACIÓN DE COLORES ---
+GREEN='\033[0;32m'
+YELLOW='\033[1;33m'
+RED='\033[0;31m'
+NC='\033[0m' # No Color
+
+echo -e "${YELLOW}🚀 Iniciando instalación de Omarchy Spanish Plugin (elias.clock y elias.menu)...${NC}"
+
+# Directorios origen (dentro del repositorio)
+REPO_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+CLOCK_SRC="$REPO_DIR/elias.clock"
+MENU_SRC="$REPO_DIR/elias.menu"
+EXT_SRC="$REPO_DIR/extensions/omarchy-menu.jsonc"
+
+# Directorios destino en la configuración del usuario
+OMARCHY_CONFIG_DIR="$HOME/.config/omarchy"
+CLOCK_DEST="$OMARCHY_CONFIG_DIR/plugins/elias.clock"
+MENU_DEST="$OMARCHY_CONFIG_DIR/plugins/elias.menu"
+EXT_DEST="$OMARCHY_CONFIG_DIR/extensions/omarchy-menu.jsonc"
+
+# Asegurar que existan las carpetas destino en .config
+mkdir -p "$OMARCHY_CONFIG_DIR/plugins"
+mkdir -p "$OMARCHY_CONFIG_DIR/extensions"
+
+# Función para enlazar/copiar de forma segura con respaldo
+instalar_componente() {
+    local src="$1"
+    local dest="$2"
+    local nombre="$3"
+
+    echo -e "\n📦 Instalando: ${YELLOW}$nombre${NC}"
+
+    if [ -e "$dest" ] || [ -L "$dest" ]; then
+        if [ -L "$dest" ]; then
+            echo "   -> Removiendo enlace simbólico existente..."
+            rm "$dest"
+        else
+            local backup="${dest}_backup_$(date +%Y%m%d_%H%M%S)"
+            echo -e "   -> ${YELLOW}¡Advertencia!${NC} Ya existe un archivo/directorio real en $dest."
+            echo "   -> Creando respaldo en: $backup"
+            mv "$dest" "$backup"
+        fi
+    fi
+
+    echo "   -> Creando enlace simbólico..."
+    ln -s "$src" "$dest"
+    echo -e "   -> ${GREEN}✅ $nombre enlazado correctamente.${NC}"
+}
+
+# Ejecutar instalaciones
+instalar_componente "$CLOCK_SRC" "$CLOCK_DEST" "Plugin de Reloj (elias.clock)"
+instalar_componente "$MENU_SRC" "$MENU_DEST" "Plugin de Menú de Aplicaciones (elias.menu)"
+instalar_componente "$EXT_SRC" "$EXT_DEST" "Traducción de Menú (omarchy-menu.jsonc)"
+
+# Reiniciar omarchy-shell para aplicar cambios si el comando existe
+echo -e "\n🔄 Actualizando el shell de Omarchy..."
+if command -v omarchy &> /dev/null; then
+    echo "   -> Reiniciando omarchy-shell..."
+    omarchy restart shell
+    echo -e "${GREEN}✅ ¡Shell de Omarchy reiniciado con éxito!${NC}"
+else
+    echo -e "${YELLOW}⚠️  No se encontró el comando 'omarchy'. Reinicia el shell de forma manual para aplicar cambios.${NC}"
+fi
+
+echo -e "\n${GREEN}🎉 ¡Instalación completada con éxito!${NC}"
+echo -e "Disfruta de la fecha y menús de Omarchy en Español Mexicano. 🇲🇽 ✨"
