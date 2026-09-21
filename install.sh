@@ -64,12 +64,20 @@ instalar_componente() {
 instalar_componente "$CLOCK_SRC" "$CLOCK_DEST" "Plugin de Reloj (io.github.pl402.es-clock)"
 instalar_componente "$MENU_SRC" "$MENU_DEST" "Plugin de Menú de Aplicaciones (io.github.pl402.es-menu)"
 instalar_componente "$EXT_SRC" "$EXT_DEST" "Traducción de Menú (omarchy-menu.jsonc)"
-instalar_componente "$HOOK_SRC" "$HOOK_DEST" "Hook de ancho del menú (widen-menu.sh)"
+# El hook se COPIA, no se enlaza. Es lo que documenta Omarchy en
+# default/agents/skills/omarchy/hooks.md y lo que hace `omarchy hook install`.
+# Un enlace roto haría que el ejecutor se saltara el hook en silencio.
+# Se sustituye __REPO_DIR__ para que la copia siga leyendo menu-width.conf
+# desde el repositorio, que es el único lugar donde vive el ancho.
+echo -e "\n📦 Instalando: ${YELLOW}Hook de ancho del menú (widen-menu.sh)${NC}"
+sed "s|__REPO_DIR__|$REPO_DIR|" "$HOOK_SRC" > "$HOOK_DEST"
+chmod 755 "$HOOK_DEST"
+echo -e "   -> ${GREEN}✅ Hook copiado en $HOOK_DEST${NC}"
 
-# Aplicar el ancho del menú de inmediato. Pide autenticación porque parchea
+# Aplicar el ancho de inmediato. Pide autenticación porque parchea
 # /usr/share/omarchy, que es donde vive el menú real de Omarchy.
 echo -e "\n📐 Aplicando el ancho del menú..."
-"$HOOK_SRC" || echo -e "${YELLOW}⚠️  No se pudo aplicar el ancho del menú. Corre $HOOK_SRC a mano.${NC}"
+"$HOOK_DEST" || echo -e "${YELLOW}⚠️  No se pudo aplicar el ancho del menú. Corre $HOOK_DEST a mano.${NC}"
 
 # Reiniciar omarchy-shell para aplicar cambios si el comando existe
 echo -e "\n🔄 Actualizando el shell de Omarchy..."
