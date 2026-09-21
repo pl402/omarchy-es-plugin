@@ -13,16 +13,19 @@ REPO_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 CLOCK_SRC="$REPO_DIR/io.github.pl402.es-clock"
 MENU_SRC="$REPO_DIR/io.github.pl402.es-menu"
 EXT_SRC="$REPO_DIR/extensions/omarchy-menu.jsonc"
+HOOK_SRC="$REPO_DIR/hooks/post-update.d/widen-menu.sh"
 
 # Directorios destino en la configuración del usuario
 OMARCHY_CONFIG_DIR="$HOME/.config/omarchy"
 CLOCK_DEST="$OMARCHY_CONFIG_DIR/plugins/io.github.pl402.es-clock"
 MENU_DEST="$OMARCHY_CONFIG_DIR/plugins/io.github.pl402.es-menu"
 EXT_DEST="$OMARCHY_CONFIG_DIR/extensions/omarchy-menu.jsonc"
+HOOK_DEST="$OMARCHY_CONFIG_DIR/hooks/post-update.d/widen-menu.sh"
 
 # Asegurar que existan las carpetas destino en .config
 mkdir -p "$OMARCHY_CONFIG_DIR/plugins"
 mkdir -p "$OMARCHY_CONFIG_DIR/extensions"
+mkdir -p "$OMARCHY_CONFIG_DIR/hooks/post-update.d"
 
 # Limpieza de enlaces heredados (versiones anteriores)
 for legacy in "$OMARCHY_CONFIG_DIR/plugins/elias.clock" "$OMARCHY_CONFIG_DIR/plugins/elias.menu"; do
@@ -61,6 +64,12 @@ instalar_componente() {
 instalar_componente "$CLOCK_SRC" "$CLOCK_DEST" "Plugin de Reloj (io.github.pl402.es-clock)"
 instalar_componente "$MENU_SRC" "$MENU_DEST" "Plugin de Menú de Aplicaciones (io.github.pl402.es-menu)"
 instalar_componente "$EXT_SRC" "$EXT_DEST" "Traducción de Menú (omarchy-menu.jsonc)"
+instalar_componente "$HOOK_SRC" "$HOOK_DEST" "Hook de ancho del menú (widen-menu.sh)"
+
+# Aplicar el ancho del menú de inmediato. Pide autenticación porque parchea
+# /usr/share/omarchy, que es donde vive el menú real de Omarchy.
+echo -e "\n📐 Aplicando el ancho del menú..."
+"$HOOK_SRC" || echo -e "${YELLOW}⚠️  No se pudo aplicar el ancho del menú. Corre $HOOK_SRC a mano.${NC}"
 
 # Reiniciar omarchy-shell para aplicar cambios si el comando existe
 echo -e "\n🔄 Actualizando el shell de Omarchy..."
