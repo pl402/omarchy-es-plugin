@@ -6,18 +6,18 @@ YELLOW='\033[1;33m'
 RED='\033[0;31m'
 NC='\033[0m' # No Color
 
-echo -e "${YELLOW}🚀 Iniciando instalación de Omarchy Spanish Plugin (omarchy-es.clock y omarchy-es.menu)...${NC}"
+echo -e "${YELLOW}🚀 Iniciando instalación de Omarchy Spanish Plugin (io.github.pl402.es-clock y io.github.pl402.es-menu)...${NC}"
 
 # Directorios origen (dentro del repositorio)
 REPO_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-CLOCK_SRC="$REPO_DIR/omarchy-es.clock"
-MENU_SRC="$REPO_DIR/omarchy-es.menu"
+CLOCK_SRC="$REPO_DIR/io.github.pl402.es-clock"
+MENU_SRC="$REPO_DIR/io.github.pl402.es-menu"
 EXT_SRC="$REPO_DIR/extensions/omarchy-menu.jsonc"
 
 # Directorios destino en la configuración del usuario
 OMARCHY_CONFIG_DIR="$HOME/.config/omarchy"
-CLOCK_DEST="$OMARCHY_CONFIG_DIR/plugins/omarchy-es.clock"
-MENU_DEST="$OMARCHY_CONFIG_DIR/plugins/omarchy-es.menu"
+CLOCK_DEST="$OMARCHY_CONFIG_DIR/plugins/io.github.pl402.es-clock"
+MENU_DEST="$OMARCHY_CONFIG_DIR/plugins/io.github.pl402.es-menu"
 EXT_DEST="$OMARCHY_CONFIG_DIR/extensions/omarchy-menu.jsonc"
 
 # Asegurar que existan las carpetas destino en .config
@@ -58,8 +58,8 @@ instalar_componente() {
 }
 
 # Ejecutar instalaciones
-instalar_componente "$CLOCK_SRC" "$CLOCK_DEST" "Plugin de Reloj (omarchy-es.clock)"
-instalar_componente "$MENU_SRC" "$MENU_DEST" "Plugin de Menú de Aplicaciones (omarchy-es.menu)"
+instalar_componente "$CLOCK_SRC" "$CLOCK_DEST" "Plugin de Reloj (io.github.pl402.es-clock)"
+instalar_componente "$MENU_SRC" "$MENU_DEST" "Plugin de Menú de Aplicaciones (io.github.pl402.es-menu)"
 instalar_componente "$EXT_SRC" "$EXT_DEST" "Traducción de Menú (omarchy-menu.jsonc)"
 
 # Reiniciar omarchy-shell para aplicar cambios si el comando existe
